@@ -11,8 +11,8 @@ Inputs come from the curated seed; outputs are deterministic.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import Iterable
 
 from apps.api.schemas import (
     Card,
@@ -39,7 +39,7 @@ class ValidationResult:
         step_order: int,
         card_name: str | None,
         reason: str,
-    ) -> "ValidationResult":
+    ) -> ValidationResult:
         self.failures.append(ValidationFailure(step_order, card_name, reason))
         self.ok = False
         return self

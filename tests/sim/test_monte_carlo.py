@@ -14,8 +14,8 @@ from apps.api.schemas import (
     Card,
     ComboPattern,
     ComboStep,
-    DeckSlot,
     Decklist,
+    DeckSlot,
     EndBoardPiece,
     MechanicalTag,
 )

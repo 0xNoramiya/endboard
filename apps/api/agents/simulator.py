@@ -25,7 +25,7 @@ class SimulatorAgent:
         patterns: list[ComboPattern],
         hands: int = 100_000,
     ) -> HandEfficiency:
-        cards = self.mcp.cards_index()
+        cards = await self.mcp.cards_index()
         with self.audit.tool_call(
             "monte_carlo.run",
             {"hands": hands, "archetype": decklist.archetype},

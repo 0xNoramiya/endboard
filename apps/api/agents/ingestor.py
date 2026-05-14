@@ -10,9 +10,10 @@ name and returns it as-is.
 from __future__ import annotations
 
 from apps.api.agents.audit import AuditLogger
-from apps.api.schemas import Card
+from apps.api.schemas import Card, MechanicalTag
 from apps.api.tools import ygoprodeck
 from apps.api.tools.embeddings import embed_text
+from apps.api.tools.gemini import GeminiClient
 from apps.api.tools.mongo_mcp import MongoMCP
 
 SYSTEM_PROMPT = """You are the EndBoard Ingestor.
@@ -28,10 +29,60 @@ card already appears in the hand-curated archetype seed.
 """
 
 
+_TAG_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "mechanical_tags": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "enum": [t.value for t in MechanicalTag],
+            },
+        }
+    },
+    "required": ["mechanical_tags"],
+}
+
+
 class IngestorAgent:
-    def __init__(self, mcp: MongoMCP, audit: AuditLogger):
+    def __init__(
+        self,
+        mcp: MongoMCP,
+        audit: AuditLogger,
+        gemini: GeminiClient | None = None,
+    ):
         self.mcp = mcp
         self.audit = audit
+        self.gemini = gemini
+
+    async def _tag_with_gemini(self, card: Card) -> None:
+        """Assign mechanical_tags from the fixed enum via Gemini-3-flash.
+
+        Only runs for non-curated cards (those that arrive untagged). OPT
+        tags are never inferred here — they stay `none` unless curated.
+        """
+        if self.gemini is None or card.mechanical_tags:
+            return
+        with self.audit.tool_call(
+            "gemini.tag_card", {"model": self.gemini.tagging_model}
+        ) as bucket:
+            result = await self.gemini.generate_structured(
+                model=self.gemini.tagging_model,
+                system_prompt=SYSTEM_PROMPT,
+                user_prompt=(
+                    f"Card: {card.name_en}\n"
+                    f"Type: {card.card_type}\n"
+                    f"Effect: {card.effect_text_en}\n\n"
+                    "Return mechanical_tags from the fixed enum only."
+                ),
+                response_schema=_TAG_SCHEMA,
+            )
+            raw = result.get("mechanical_tags", [])
+            card.mechanical_tags = [
+                MechanicalTag(t) for t in raw if t in MechanicalTag.__members__
+                or t in [m.value for m in MechanicalTag]
+            ]
+            bucket["summary"] = f"tagged: {[t.value for t in card.mechanical_tags]}"
 
     async def run(self, *, card_name: str | None, card_text: str | None) -> Card:
         query = card_name or card_text or ""
@@ -41,7 +92,7 @@ class IngestorAgent:
         ) as bucket:
             card = ygoprodeck.lookup_card(query) if card_name else None
             if card is None:
-                card = self.mcp.find_card_by_name(query)
+                card = await self.mcp.find_card_by_name(query)
             bucket["summary"] = (
                 f"resolved -> {card.name_en}" if card else "no match in seed"
             )
@@ -56,6 +107,9 @@ class IngestorAgent:
                 effect_text_en=card_text or "",
             )
 
+        # Non-curated cards arrive untagged; Gemini-3-flash assigns enum tags.
+        await self._tag_with_gemini(card)
+
         with self.audit.tool_call(
             "embed_text", {"chars": len(card.effect_text_en)}
         ) as bucket:
@@ -66,7 +120,7 @@ class IngestorAgent:
         with self.audit.tool_call(
             "mongo_mcp.upsert_card", {"name": card.name_en}
         ) as bucket:
-            self.mcp.upsert_card(card)
+            await self.mcp.upsert_card(card)
             bucket["summary"] = f"upserted {card.name_en}"
 
         return card

@@ -25,6 +25,7 @@ from apps.api.schemas import (
     Mission,
     PlannedStep,
 )
+from apps.api.tools.gemini import GeminiClient
 from apps.api.tools.mongo_mcp import MongoMCP
 
 SYSTEM_PROMPT = """You are the EndBoard Planner.
@@ -82,7 +83,27 @@ class AnalyzeReport:
         }
 
 
-def _classify_intent(card_name: str | None, card_text: str | None) -> str:
+_INTENT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "intent": {
+            "type": "string",
+            "enum": [
+                "card_analysis",
+                "board_break",
+                "gap_check",
+                "off_topic_refusal",
+            ],
+        },
+        "reason": {"type": "string"},
+    },
+    "required": ["intent"],
+}
+
+
+def _classify_intent_heuristic(
+    card_name: str | None, card_text: str | None
+) -> str:
     if not card_name and not card_text:
         return "off_topic_refusal"
     haystack = f"{card_name or ''} {card_text or ''}".lower()
@@ -100,14 +121,43 @@ def _classify_intent(card_name: str | None, card_text: str | None) -> str:
 
 
 class PlannerAgent:
-    def __init__(self, mcp: MongoMCP, audit: AuditLogger):
+    def __init__(
+        self,
+        mcp: MongoMCP,
+        audit: AuditLogger,
+        gemini: GeminiClient | None = None,
+    ):
         self.mcp = mcp
         self.audit = audit
-        self.ingestor = IngestorAgent(mcp, audit)
-        self.matcher = MatcherAgent(mcp, audit)
-        self.builder = BuilderAgent(mcp, audit)
-        self.combo = ComboAgent(mcp, audit)
+        # Auto-wire Gemini in live mode; mock mode leaves it None.
+        self.gemini = gemini if gemini is not None else GeminiClient.from_env()
+        self.ingestor = IngestorAgent(mcp, audit, self.gemini)
+        self.matcher = MatcherAgent(mcp, audit, self.gemini)
+        self.builder = BuilderAgent(mcp, audit, self.gemini)
+        self.combo = ComboAgent(mcp, audit, self.gemini)
         self.simulator = SimulatorAgent(mcp, audit)
+
+    async def _classify_intent(
+        self, card_name: str | None, card_text: str | None
+    ) -> str:
+        if self.gemini is None:
+            return _classify_intent_heuristic(card_name, card_text)
+        with self.audit.tool_call(
+            "gemini.classify_intent", {"model": self.gemini.reasoning_model}
+        ) as bucket:
+            result = await self.gemini.generate_structured(
+                model=self.gemini.reasoning_model,
+                system_prompt=SYSTEM_PROMPT,
+                user_prompt=(
+                    "Classify this request.\n"
+                    f"card_name: {card_name!r}\n"
+                    f"card_text: {card_text!r}"
+                ),
+                response_schema=_INTENT_SCHEMA,
+            )
+            intent = result.get("intent", "card_analysis")
+            bucket["summary"] = f"intent={intent}"
+        return intent
 
     async def analyze(
         self,
@@ -119,7 +169,7 @@ class PlannerAgent:
             "card_name": card_name,
             "card_text": card_text,
         }
-        intent = _classify_intent(card_name, card_text)
+        intent = await self._classify_intent(card_name, card_text)
 
         if intent == "off_topic_refusal":
             self.audit.set_plan([])

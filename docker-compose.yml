@@ -34,6 +34,7 @@ services:
     # TODO: confirm exact image / entrypoint for the official MongoDB MCP server.
     # Working assumption: published as `mongodb-mcp-server` on npm and runnable
     # via npx with --transport sse. Replace with a pinned image once confirmed.
+    # Only needed when ENDBOARD_MODE=live; harmless to leave running otherwise.
     image: node:24-alpine
     command: sh -c "npx -y mongodb-mcp-server --transport sse --port 7100"
     environment:

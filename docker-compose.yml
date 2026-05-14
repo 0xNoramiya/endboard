@@ -1,0 +1,43 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    ports:
+      - "${API_PORT:-8000}:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./apps/api:/app/apps/api
+      - ./data:/app/data
+    depends_on:
+      - mcp-mongo
+    command: uvicorn apps.api.main:app --host 0.0.0.0 --port 8000 --reload
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - ./apps/web:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - api
+    command: pnpm dev
+
+  mcp-mongo:
+    # TODO: confirm exact image / entrypoint for the official MongoDB MCP server.
+    # Working assumption: published as `mongodb-mcp-server` on npm and runnable
+    # via npx with --transport sse. Replace with a pinned image once confirmed.
+    image: node:24-alpine
+    command: sh -c "npx -y mongodb-mcp-server --transport sse --port 7100"
+    environment:
+      - MDB_MCP_CONNECTION_STRING=${MONGODB_URI}
+      - MDB_MCP_READ_ONLY=false
+    ports:
+      - "7100:7100"

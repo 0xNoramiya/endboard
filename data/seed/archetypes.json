@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Snake-Eye Fiendsmith",
+    "core_cards": [
+      "Diabellstar the Black Witch",
+      "Snake-Eye Ash",
+      "Snake-Eye Oak",
+      "Snake-Eye Poplar",
+      "Snake-Eye Flamberge Dragon",
+      "WANTED: Seeker of Sinful Spoils",
+      "Original Sinful Spoils - Snake-Eyes"
+    ],
+    "splashable_engines": ["Fiendsmith", "Bonfire", "Mulcharmy"],
+    "typical_end_board": [
+      "Promethean Princess, Bestower of Flames",
+      "S:P Little Knight",
+      "I:P Masquerena",
+      "Moon of the Closed Heaven (set)"
+    ],
+    "combo_pattern_signatures": [
+      "snake-eye-baseline-1card",
+      "snake-eye-handtrap-through"
+    ],
+    "weaknesses": [
+      "Maxx \"C\" without Called By the Grave",
+      "Droll & Lock Bird stops the engine's chain searches",
+      "Imperm + Ash combination on Diabellstar"
+    ],
+    "common_techs": [
+      "Triple Tactics Talent",
+      "Bystial Druiswurm",
+      "Called by the Grave"
+    ],
+    "ocg_tier": "tier_1"
+  },
+  {
+    "name": "Tenpai Dragon",
+    "core_cards": [
+      "Tenpai Dragon Chundra",
+      "Tenpai Dragon Paidra",
+      "Tenpai Dragon Genroku",
+      "Pure Light of the Heavenly Path",
+      "Ritual of Sangenpai"
+    ],
+    "splashable_engines": ["Bystial", "Mulcharmy"],
+    "typical_end_board": [
+      "Tenpai Dragon Bident Dragion",
+      "Tenpai Dragon Trident Dragion"
+    ],
+    "combo_pattern_signatures": [
+      "tenpai-otk-baseline",
+      "tenpai-handtrap-through"
+    ],
+    "weaknesses": [
+      "Droll & Lock Bird kills the search chain",
+      "Mulcharmy Fuwalos in their hand stops Battle Phase swarm",
+      "Going first matchups are worse"
+    ],
+    "common_techs": [
+      "Mulcharmy Fuwalos",
+      "Bystial Druiswurm",
+      "Triple Tactics Talent"
+    ],
+    "ocg_tier": "tier_1"
+  },
+  {
+    "name": "Yubel",
+    "core_cards": [
+      "Yubel",
+      "Spirit of Yubel",
+      "Phantom of Yubel",
+      "Nightmare Pain",
+      "Sangan",
+      "Eclipse Wyvern"
+    ],
+    "splashable_engines": ["Fiendsmith", "Sangan"],
+    "typical_end_board": [
+      "Yubel - Das Abscheulich Ritter",
+      "Phantom of Yubel",
+      "Spirit of Yubel"
+    ],
+    "combo_pattern_signatures": [
+      "yubel-baseline-spirit-start",
+      "yubel-fiendsmith-extension"
+    ],
+    "weaknesses": [
+      "Cards that remove from grave (Bystial) deny Phantom recursion",
+      "Effect-cannot-be-activated floodgates",
+      "Going-second damage burst"
+    ],
+    "common_techs": [
+      "Bystial Druiswurm",
+      "Fiendsmith Engraver",
+      "Called by the Grave"
+    ],
+    "ocg_tier": "tier_2"
+  }
+]

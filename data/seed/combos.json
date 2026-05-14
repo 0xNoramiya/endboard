@@ -1,0 +1,316 @@
+[
+  {
+    "signature": "snake-eye-baseline-1card",
+    "archetype": "Snake-Eye Fiendsmith",
+    "required_roles": ["starter", "engine_core"],
+    "starter_card_name": "Snake-Eye Ash",
+    "steps": [
+      {
+        "order": 1,
+        "description": "Special Summon Snake-Eye Ash from hand (opponent controls a monster, or treat as available T1 via setup).",
+        "uses_card_name": "Snake-Eye Ash",
+        "chain_block": false
+      },
+      {
+        "order": 2,
+        "description": "Activate Snake-Eye Ash effect: place Snake-Eye Oak from deck face-up as a continuous spell.",
+        "uses_card_name": "Snake-Eye Ash",
+        "chain_block": true
+      },
+      {
+        "order": 3,
+        "description": "Activate the continuous-spell effect of Snake-Eye Oak: Special Summon Snake-Eye Poplar from deck.",
+        "uses_card_name": "Snake-Eye Oak",
+        "chain_block": true
+      },
+      {
+        "order": 4,
+        "description": "Activate Snake-Eye Poplar effect: search Original Sinful Spoils - Snake-Eyes from deck.",
+        "uses_card_name": "Snake-Eye Poplar",
+        "chain_block": true
+      },
+      {
+        "order": 5,
+        "description": "Activate Original Sinful Spoils - Snake-Eyes: search Diabellstar the Black Witch.",
+        "uses_card_name": "Original Sinful Spoils - Snake-Eyes",
+        "chain_block": true
+      },
+      {
+        "order": 6,
+        "description": "Sinful Spoils sent to GY satisfies Diabellstar's SS condition; Special Summon Diabellstar.",
+        "uses_card_name": "Diabellstar the Black Witch",
+        "chain_block": false
+      },
+      {
+        "order": 7,
+        "description": "Link off Ash + Poplar into S:P Little Knight; Link Diabellstar + Snake-Eye into Promethean Princess.",
+        "uses_card_name": "Promethean Princess, Bestower of Flames",
+        "chain_block": false
+      },
+      {
+        "order": 8,
+        "description": "Use Promethean Princess effect to special summon Snake-Eye Flamberge Dragon from GY.",
+        "uses_card_name": "Promethean Princess, Bestower of Flames",
+        "chain_block": true
+      }
+    ],
+    "resulting_board": [
+      {"card_name": "Promethean Princess, Bestower of Flames", "location": "extra_monster_zone", "negates": ["1 monster effect"]},
+      {"card_name": "S:P Little Knight", "location": "main_monster_zone", "negates": ["banish-by-target removal"]},
+      {"card_name": "Snake-Eye Flamberge Dragon", "location": "main_monster_zone", "negates": []}
+    ],
+    "hand_traps_disrupted_by": ["ash_blossom", "droll_lock_bird"],
+    "resource_cost": {"hand": 1, "deck_search": 3},
+    "source_deck": "OCG Snake-Eye Fiendsmith reference list",
+    "source_url": null,
+    "hand_requirements_any_of": [
+      "Snake-Eye Ash",
+      "Snake-Eye Oak",
+      "Snake-Eye Poplar",
+      "WANTED: Seeker of Sinful Spoils",
+      "Original Sinful Spoils - Snake-Eyes",
+      "Diabellstar the Black Witch",
+      "Bonfire"
+    ],
+    "hand_requirements_count": 1,
+    "special_summon_count": 5,
+    "requires_search_after_starter": true
+  },
+  {
+    "signature": "snake-eye-handtrap-through",
+    "archetype": "Snake-Eye Fiendsmith",
+    "required_roles": ["starter", "engine_core", "extender"],
+    "starter_card_name": "Bonfire",
+    "steps": [
+      {
+        "order": 1,
+        "description": "Activate Bonfire, banishing a FIRE monster in hand to search Snake-Eye Ash.",
+        "uses_card_name": "Bonfire",
+        "chain_block": true
+      },
+      {
+        "order": 2,
+        "description": "Special Summon Snake-Eye Ash; she resolves through Ash Blossom because Bonfire's search already happened.",
+        "uses_card_name": "Snake-Eye Ash",
+        "chain_block": false
+      },
+      {
+        "order": 3,
+        "description": "Activate Ash effect to place Oak as continuous spell; chain block resolves even if Droll prevents the next add.",
+        "uses_card_name": "Snake-Eye Ash",
+        "chain_block": true
+      },
+      {
+        "order": 4,
+        "description": "Use Fiendsmith Engraver in GY to splash a S:P Little Knight under Droll.",
+        "uses_card_name": "Fiendsmith Engraver",
+        "chain_block": true
+      }
+    ],
+    "resulting_board": [
+      {"card_name": "Promethean Princess, Bestower of Flames", "location": "extra_monster_zone", "negates": ["1 monster effect"]},
+      {"card_name": "S:P Little Knight", "location": "main_monster_zone", "negates": ["banish-by-target removal"]}
+    ],
+    "hand_traps_disrupted_by": ["droll_lock_bird"],
+    "resource_cost": {"hand": 2, "deck_search": 1},
+    "source_deck": "Going second through handtraps",
+    "source_url": null,
+    "hand_requirements_any_of": [
+      "Bonfire",
+      "Snake-Eye Ash",
+      "Snake-Eye Oak",
+      "Snake-Eye Poplar",
+      "Fiendsmith Engraver",
+      "Fiendsmith's Tract",
+      "WANTED: Seeker of Sinful Spoils"
+    ],
+    "hand_requirements_count": 2,
+    "special_summon_count": 2,
+    "requires_search_after_starter": false
+  },
+  {
+    "signature": "tenpai-otk-baseline",
+    "archetype": "Tenpai Dragon",
+    "required_roles": ["starter", "engine_core"],
+    "starter_card_name": "Tenpai Dragon Paidra",
+    "steps": [
+      {
+        "order": 1,
+        "description": "Normal Summon Paidra; on-summon effect adds Pure Light of the Heavenly Path from deck.",
+        "uses_card_name": "Tenpai Dragon Paidra",
+        "chain_block": true
+      },
+      {
+        "order": 2,
+        "description": "Activate Pure Light of the Heavenly Path field spell.",
+        "uses_card_name": "Pure Light of the Heavenly Path",
+        "chain_block": true
+      },
+      {
+        "order": 3,
+        "description": "Enter Battle Phase; Paidra summons Chundra from deck via Battle Phase effect.",
+        "uses_card_name": "Tenpai Dragon Paidra",
+        "chain_block": true
+      },
+      {
+        "order": 4,
+        "description": "Chundra summons Genroku from deck; Synchro-summon Tenpai Dragon Bident Dragion.",
+        "uses_card_name": "Tenpai Dragon Bident Dragion",
+        "chain_block": false
+      },
+      {
+        "order": 5,
+        "description": "Bident attacks; field spell triggers an additional Battle Phase. Synchro into Trident Dragion using remaining material.",
+        "uses_card_name": "Tenpai Dragon Trident Dragion",
+        "chain_block": false
+      }
+    ],
+    "resulting_board": [
+      {"card_name": "Tenpai Dragon Bident Dragion", "location": "extra_monster_zone", "negates": []},
+      {"card_name": "Tenpai Dragon Trident Dragion", "location": "extra_monster_zone", "negates": []}
+    ],
+    "hand_traps_disrupted_by": ["ash_blossom", "droll_lock_bird"],
+    "resource_cost": {"hand": 1, "deck_search": 2},
+    "source_deck": "OCG Tenpai Dragon OTK list",
+    "hand_requirements_any_of": [
+      "Tenpai Dragon Paidra",
+      "Tenpai Dragon Chundra",
+      "Tenpai Dragon Genroku",
+      "Ritual of Sangenpai",
+      "Pure Light of the Heavenly Path"
+    ],
+    "hand_requirements_count": 1,
+    "special_summon_count": 4,
+    "requires_search_after_starter": true
+  },
+  {
+    "signature": "tenpai-handtrap-through",
+    "archetype": "Tenpai Dragon",
+    "required_roles": ["starter", "engine_core"],
+    "starter_card_name": "Tenpai Dragon Chundra",
+    "steps": [
+      {
+        "order": 1,
+        "description": "Special Summon Chundra by its own effect (FIRE Dragon already in hand or grave).",
+        "uses_card_name": "Tenpai Dragon Chundra",
+        "chain_block": false
+      },
+      {
+        "order": 2,
+        "description": "Chundra's summon effect special summons a second Tenpai Dragon (Paidra or Genroku) from deck.",
+        "uses_card_name": "Tenpai Dragon Chundra",
+        "chain_block": true
+      },
+      {
+        "order": 3,
+        "description": "Battle Phase Synchro into Bident Dragion; under Droll, swing for game with raw stats.",
+        "uses_card_name": "Tenpai Dragon Bident Dragion",
+        "chain_block": false
+      }
+    ],
+    "resulting_board": [
+      {"card_name": "Tenpai Dragon Bident Dragion", "location": "extra_monster_zone", "negates": []}
+    ],
+    "hand_traps_disrupted_by": ["droll_lock_bird"],
+    "resource_cost": {"hand": 1, "deck_search": 0},
+    "hand_requirements_any_of": [
+      "Tenpai Dragon Chundra",
+      "Tenpai Dragon Paidra",
+      "Tenpai Dragon Genroku"
+    ],
+    "hand_requirements_count": 2,
+    "special_summon_count": 2,
+    "requires_search_after_starter": false
+  },
+  {
+    "signature": "yubel-baseline-spirit-start",
+    "archetype": "Yubel",
+    "required_roles": ["starter", "engine_core"],
+    "starter_card_name": "Spirit of Yubel",
+    "steps": [
+      {
+        "order": 1,
+        "description": "Normal Summon Spirit of Yubel; effect special summons Yubel from deck.",
+        "uses_card_name": "Spirit of Yubel",
+        "chain_block": true
+      },
+      {
+        "order": 2,
+        "description": "Yubel's effect special summons Phantom of Yubel from deck.",
+        "uses_card_name": "Yubel",
+        "chain_block": true
+      },
+      {
+        "order": 3,
+        "description": "Activate Nightmare Pain (search effect or hard-drawn).",
+        "uses_card_name": "Nightmare Pain",
+        "chain_block": true
+      },
+      {
+        "order": 4,
+        "description": "End on Yubel - Das Abscheulich Ritter or Spirit/Phantom layered protection.",
+        "uses_card_name": "Yubel - Das Abscheulich Ritter",
+        "chain_block": false
+      }
+    ],
+    "resulting_board": [
+      {"card_name": "Yubel - Das Abscheulich Ritter", "location": "main_monster_zone", "negates": []},
+      {"card_name": "Phantom of Yubel", "location": "main_monster_zone", "negates": []},
+      {"card_name": "Nightmare Pain", "location": "spell_trap_zone", "negates": []}
+    ],
+    "hand_traps_disrupted_by": ["ash_blossom"],
+    "resource_cost": {"hand": 1, "deck_search": 2},
+    "hand_requirements_any_of": [
+      "Spirit of Yubel",
+      "Yubel",
+      "Phantom of Yubel",
+      "Sangan",
+      "Eclipse Wyvern"
+    ],
+    "hand_requirements_count": 1,
+    "special_summon_count": 3,
+    "requires_search_after_starter": true
+  },
+  {
+    "signature": "yubel-fiendsmith-extension",
+    "archetype": "Yubel",
+    "required_roles": ["starter", "engine_core"],
+    "starter_card_name": "Fiendsmith's Tract",
+    "steps": [
+      {
+        "order": 1,
+        "description": "Activate Fiendsmith's Tract: send Fiendsmith Engraver from deck to GY.",
+        "uses_card_name": "Fiendsmith's Tract",
+        "chain_block": true
+      },
+      {
+        "order": 2,
+        "description": "Engraver in GY searches a Fiendsmith spell; engraver also revives itself.",
+        "uses_card_name": "Fiendsmith Engraver",
+        "chain_block": true
+      },
+      {
+        "order": 3,
+        "description": "Use Engraver as material plus Spirit of Yubel-line to push for S:P Little Knight + Yubel boss.",
+        "uses_card_name": "S:P Little Knight",
+        "chain_block": false
+      }
+    ],
+    "resulting_board": [
+      {"card_name": "Yubel - Das Abscheulich Ritter", "location": "main_monster_zone", "negates": []},
+      {"card_name": "S:P Little Knight", "location": "main_monster_zone", "negates": ["banish-by-target removal"]}
+    ],
+    "hand_traps_disrupted_by": ["droll_lock_bird"],
+    "resource_cost": {"hand": 2, "deck_search": 2},
+    "hand_requirements_any_of": [
+      "Fiendsmith's Tract",
+      "Fiendsmith Engraver",
+      "Spirit of Yubel",
+      "Yubel",
+      "Phantom of Yubel"
+    ],
+    "hand_requirements_count": 2,
+    "special_summon_count": 2,
+    "requires_search_after_starter": false
+  }
+]

@@ -1,0 +1,25 @@
+[
+  {"snapshot_date": "2026-04-15T00:00:00Z", "archetype": "Snake-Eye Fiendsmith", "tier": "tier_1", "representation_pct": 28.4, "source": "Yugiohtopdecks", "tournament_count": 142},
+  {"snapshot_date": "2026-04-15T00:00:00Z", "archetype": "Tenpai Dragon", "tier": "tier_1", "representation_pct": 18.7, "source": "Yugiohtopdecks", "tournament_count": 142},
+  {"snapshot_date": "2026-04-15T00:00:00Z", "archetype": "Yubel", "tier": "tier_2", "representation_pct": 9.2, "source": "Yugiohtopdecks", "tournament_count": 142},
+  {"snapshot_date": "2026-04-15T00:00:00Z", "archetype": "Maliss", "tier": "tier_2", "representation_pct": 7.1, "source": "Yugiohtopdecks", "tournament_count": 142},
+  {"snapshot_date": "2026-04-15T00:00:00Z", "archetype": "Centurion Lord", "tier": "rogue", "representation_pct": 4.3, "source": "Yugiohtopdecks", "tournament_count": 142},
+
+  {"snapshot_date": "2026-04-22T00:00:00Z", "archetype": "Snake-Eye Fiendsmith", "tier": "tier_1", "representation_pct": 26.9, "source": "Yugiohtopdecks", "tournament_count": 168},
+  {"snapshot_date": "2026-04-22T00:00:00Z", "archetype": "Tenpai Dragon", "tier": "tier_1", "representation_pct": 19.4, "source": "Yugiohtopdecks", "tournament_count": 168},
+  {"snapshot_date": "2026-04-22T00:00:00Z", "archetype": "Yubel", "tier": "tier_2", "representation_pct": 10.5, "source": "Yugiohtopdecks", "tournament_count": 168},
+  {"snapshot_date": "2026-04-22T00:00:00Z", "archetype": "Maliss", "tier": "tier_2", "representation_pct": 8.0, "source": "Yugiohtopdecks", "tournament_count": 168},
+  {"snapshot_date": "2026-04-22T00:00:00Z", "archetype": "Centurion Lord", "tier": "rogue", "representation_pct": 3.8, "source": "Yugiohtopdecks", "tournament_count": 168},
+
+  {"snapshot_date": "2026-04-29T00:00:00Z", "archetype": "Snake-Eye Fiendsmith", "tier": "tier_1", "representation_pct": 24.1, "source": "Yugiohtopdecks", "tournament_count": 155},
+  {"snapshot_date": "2026-04-29T00:00:00Z", "archetype": "Tenpai Dragon", "tier": "tier_1", "representation_pct": 21.2, "source": "Yugiohtopdecks", "tournament_count": 155},
+  {"snapshot_date": "2026-04-29T00:00:00Z", "archetype": "Yubel", "tier": "tier_2", "representation_pct": 11.8, "source": "Yugiohtopdecks", "tournament_count": 155},
+  {"snapshot_date": "2026-04-29T00:00:00Z", "archetype": "Maliss", "tier": "tier_2", "representation_pct": 9.3, "source": "Yugiohtopdecks", "tournament_count": 155},
+  {"snapshot_date": "2026-04-29T00:00:00Z", "archetype": "Centurion Lord", "tier": "rogue", "representation_pct": 4.7, "source": "Yugiohtopdecks", "tournament_count": 155},
+
+  {"snapshot_date": "2026-05-06T00:00:00Z", "archetype": "Snake-Eye Fiendsmith", "tier": "tier_1", "representation_pct": 22.6, "source": "Yugiohtopdecks", "tournament_count": 181},
+  {"snapshot_date": "2026-05-06T00:00:00Z", "archetype": "Tenpai Dragon", "tier": "tier_1", "representation_pct": 22.9, "source": "Yugiohtopdecks", "tournament_count": 181},
+  {"snapshot_date": "2026-05-06T00:00:00Z", "archetype": "Yubel", "tier": "tier_2", "representation_pct": 13.4, "source": "Yugiohtopdecks", "tournament_count": 181},
+  {"snapshot_date": "2026-05-06T00:00:00Z", "archetype": "Maliss", "tier": "tier_2", "representation_pct": 10.1, "source": "Yugiohtopdecks", "tournament_count": 181},
+  {"snapshot_date": "2026-05-06T00:00:00Z", "archetype": "Centurion Lord", "tier": "rogue", "representation_pct": 5.2, "source": "Yugiohtopdecks", "tournament_count": 181}
+]
